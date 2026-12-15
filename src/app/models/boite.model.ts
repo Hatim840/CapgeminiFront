@@ -1,8 +1,6 @@
-export interface Equipment {
-  id: number;
+export interface Boite {
+  id?: number;
   nom: string;
-  description?: string;
   quantite: number;
-  latitude?: number;
-  longitude?: number;
+  description: string;
 }
