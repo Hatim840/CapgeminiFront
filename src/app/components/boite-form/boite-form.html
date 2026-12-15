@@ -1,0 +1,39 @@
+<div style="max-width: 490px; margin: 39px auto; text-align: center;">
+  <h2>{{ boiteId ? 'Modifier une donnée' : 'Creer une donnée' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="enregistrer()" style="display: flex; flex-direction: column; gap: 16px;">
+    <mat-form-field appearance="fill">
+      <mat-label>Nom</mat-label>
+      <input matInput formControlName="nom" required>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" rows="3"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Quantité</mat-label>
+      <input matInput type="number" formControlName="quantite" required>
+    </mat-form-field>
+
+    <div style="display: flex; gap: 16px;">
+      <mat-form-field appearance="fill" style="flex: 1;">
+        <mat-label>Latitude</mat-label>
+        <input matInput formControlName="latitude" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" style="flex: 1;">
+        <mat-label>Longitude</mat-label>
+        <input matInput formControlName="longitude" required>
+      </mat-form-field>
+    </div>
+
+    <div style="display: flex; justify-content: center; gap: 12px;">
+      <button mat-button type="button" routerLink="/boites">Annuler</button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+        {{ boiteId ? 'Modifier' : 'Creer'}}
+      </button>
+    </div>
+  </form>
+</div>
