@@ -1,0 +1,69 @@
+<div class="page">
+  <div class="barre-actions">
+    <button mat-raised-button color="accent" routerLink="/utilisateurs/nouveau">
+      <mat-icon>add</mat-icon> Ajouter
+    </button>
+  </div>
+
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z2 tableau">
+
+    <ng-container matColumnDef="nom">
+      <th mat-header-cell *matHeaderCellDef>Nom</th>
+      <td mat-cell *matCellDef="let utilisateur">
+        {{ utilisateur.nom }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="prenom">
+      <th mat-header-cell *matHeaderCellDef>Prénom</th>
+      <td mat-cell *matCellDef="let utilisateur">
+        {{ utilisateur.prenom }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="mail">
+      <th mat-header-cell *matHeaderCellDef>Email</th>
+      <td mat-cell *matCellDef="let utilisateur">
+        {{ utilisateur.mail }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="username">
+      <th mat-header-cell *matHeaderCellDef>Nom d'utilisateur</th>
+      <td mat-cell *matCellDef="let utilisateur">
+        {{ utilisateur.username }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>Actions</th>
+      <td mat-cell *matCellDef="let utilisateur">
+
+        <button mat-button color="primary"
+                [routerLink]="['/utilisateurs/modifier', utilisateur.id]">
+          <mat-icon>edit</mat-icon> Modifier
+        </button>
+
+        <button mat-icon-button color="warn"
+                aria-label="Supprimer cet utilisateur"
+                (click)="supprimer(utilisateur.id)">
+          <mat-icon>delete</mat-icon>
+        </button>
+
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+        Aucun utilisateur pour le moment.
+      </td>
+    </tr>
+
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons>
+  </mat-paginator>
+</div>

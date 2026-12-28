@@ -4,7 +4,9 @@ import { Observable } from 'rxjs';
 
 import { Utilisateur } from '../models/utilisateur.model';
 
-export type NouvelUtilisateur = Omit<Utilisateur, 'id'>;
+export type NouvelUtilisateur = Omit<Utilisateur, 'id'> & {
+  password: string;
+};
 
 @Injectable({ providedIn: 'root' })
 export class UtilisateurService {
@@ -23,7 +25,10 @@ export class UtilisateurService {
     return this.http.post<Utilisateur>(this.apiUrl, utilisateur);
   }
 
-  update(id: number, utilisateur: NouvelUtilisateur): Observable<Utilisateur> {
+  update(
+    id: number,
+    utilisateur: Omit<Utilisateur, 'id'>
+  ): Observable<Utilisateur> {
     return this.http.put<Utilisateur>(this.urlDe(id), utilisateur);
   }
 
