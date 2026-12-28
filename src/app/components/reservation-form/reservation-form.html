@@ -1,0 +1,68 @@
+
+<h2>{{ reservationId ? 'Modifier une réservation' : 'Nouvelle réservation' }}</h2>
+
+<form (ngSubmit)="enregistrer()">
+
+  <label for="utilisateur">Utilisateur :</label>
+  <select
+    id="utilisateur"
+    name="utilisateurId"
+    [(ngModel)]="reservation.utilisateurId"
+    required>
+    <option [ngValue]="0" disabled>Choisir un utilisateur</option>
+    @for (utilisateur of utilisateurs; track utilisateur.id) {
+    <option [ngValue]="utilisateur.id">
+      {{ utilisateur.prenom }} {{ utilisateur.nom }}
+    </option>
+    }
+  </select>
+
+  <label for="boite">Boîte à lire :</label>
+  <select
+    id="boite"
+    name="boiteId"
+    [(ngModel)]="reservation.boiteId"
+    required>
+    <option [ngValue]="0" disabled>Choisir une boîte</option>
+    @for (boite of boites; track boite.id) {
+    <option [ngValue]="boite.id">
+      {{ boite.nom }}
+    </option>
+    }
+  </select>
+
+  <label for="quantite">Quantité réservée :</label>
+  <input
+    id="quantite"
+    type="number"
+    name="reservationVal"
+    [(ngModel)]="reservation.reservationVal"
+    min="1"
+    required>
+
+  <label for="dateDebut">Date de début :</label>
+  <input
+    id="dateDebut"
+    type="datetime-local"
+    name="dateDebut"
+    [(ngModel)]="reservation.dateDebut"
+    required>
+
+  <label for="dateFin">Date de fin :</label>
+  <input
+    id="dateFin"
+    type="datetime-local"
+    name="dateFin"
+    [(ngModel)]="reservation.dateFin"
+    required>
+
+  <button type="submit">
+    {{ reservationId ? 'Enregistrer les modifications' : 'Créer la réservation' }}
+  </button>
+
+  <button type="button" routerLink="/reservations">
+    Annuler
+  </button>
+
+</form>
+
