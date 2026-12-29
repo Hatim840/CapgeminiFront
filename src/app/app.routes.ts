@@ -35,10 +35,7 @@ export const routes: Routes = [
     path: 'reservations',
     component: ReservationList,
   },
-  { path: 'reservations/nouveau',
-    component: ReservationForm
-  },
-  { path: 'reservations/modifier/:id',
-    component: ReservationForm
-  },
+  { path: 'reservations/nouveau', component: ReservationForm },
+  { path: 'reservations/modifier/:id', component: ReservationForm },
+  { path: '', redirectTo: 'boites', pathMatch: 'full' },
 ];

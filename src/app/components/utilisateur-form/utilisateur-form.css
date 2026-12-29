@@ -1,0 +1,160 @@
+
+.form-page {
+  max-width: 850px;
+  margin: 15px auto 50px;
+}
+
+.form-entete {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.form-entete-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: #eaf1ff;
+  color: #3478f6;
+}
+
+.form-entete-icone mat-icon {
+  font-size: 30px;
+  width: 30px;
+  height: 30px;
+}
+
+.form-entete h2 {
+  color: #172b4d;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 7px;
+}
+
+.form-entete p {
+  color: #8793a3;
+  font-size: 14px;
+  margin: 0;
+}
+
+.form-carte {
+  background: white;
+  padding: 35px;
+  border: 1px solid #e8edf5;
+  border-radius: 17px;
+  box-shadow: 0 8px 30px rgba(23, 43, 77, 0.06);
+}
+
+.form-section {
+  padding: 5px 0 25px;
+}
+
+.section-titre {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 25px;
+}
+
+.section-titre > mat-icon {
+  color: #3478f6;
+  background: #eaf1ff;
+  border-radius: 10px;
+  padding: 10px;
+  width: 24px;
+  height: 24px;
+}
+
+.section-titre h3 {
+  color: #243b55;
+  font-size: 16px;
+  font-weight: 650;
+  margin: 0 0 5px;
+}
+
+.section-titre p {
+  color: #96a0ae;
+  font-size: 13px;
+  margin: 0;
+}
+
+.champs-ligne {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.champs-ligne mat-form-field,
+.champ-complet {
+  width: 100%;
+}
+
+mat-divider {
+  margin: 8px 0 25px;
+  border-color: #edf0f5;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 25px;
+  margin-top: 10px;
+  border-top: 1px solid #edf0f5;
+}
+
+.form-actions button {
+  min-height: 45px;
+  border-radius: 9px;
+  padding: 0 20px;
+  font-weight: 600;
+}
+
+.form-actions button mat-icon {
+  margin-right: 7px;
+}
+
+.form-actions button[color="primary"] {
+  background: #3478f6;
+  color: white;
+}
+
+.form-actions button[color="primary"]:hover:not(:disabled) {
+  background: #2464d9;
+}
+
+.form-actions button:disabled {
+  opacity: 0.55;
+}
+
+@media (max-width: 650px) {
+  .form-page {
+    margin-top: 5px;
+  }
+
+  .form-carte {
+    padding: 22px 16px;
+  }
+
+  .form-entete h2 {
+    font-size: 21px;
+  }
+
+  .champs-ligne {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+}
