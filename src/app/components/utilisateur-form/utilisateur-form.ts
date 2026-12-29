@@ -6,6 +6,8 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatDividerModule } from '@angular/material/divider';
 
 import { UtilisateurService } from '../../services/utilisateur.service';
 
@@ -19,8 +21,11 @@ import { UtilisateurService } from '../../services/utilisateur.service';
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
+    MatIconModule,
+    MatDividerModule,
   ],
   templateUrl: './utilisateur-form.html',
+  styleUrl: './utilisateur-form.css',
 })
 export class UtilisateurForm implements OnInit {
   private fb = inject(FormBuilder);

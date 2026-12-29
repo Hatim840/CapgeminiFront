@@ -22,6 +22,7 @@ import { CoordonneesService } from '../../services/coordonnees.service';
     MatIconModule,
   ],
   templateUrl: './boite-list.html',
+  styleUrl: './boite-list.css',
 })
 export class BoiteList implements OnInit {
   private boiteService = inject(BoiteService);
@@ -30,6 +31,11 @@ export class BoiteList implements OnInit {
   displayedColumns: string[] = ['nom', 'description', 'quantite', 'pointGeo', 'actions'];
 
   dataSource = new MatTableDataSource<any>([]);
+
+  // Statistiques du tableau
+  totalBoites = 0;
+  stockDisponible = 0;
+  boitesGeolocalisees = 0;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
@@ -46,6 +52,18 @@ export class BoiteList implements OnInit {
         ...boite,
         pointGeo: this.formaterPointGeo(coordonnees, boite.id ?? 0),
       }));
+
+      // Calcul des statistiques
+      this.totalBoites = boites.length;
+
+      this.stockDisponible = boites.reduce(
+        (total, boite) => total + (Number(boite.quantite) || 0),
+        0,
+      );
+
+      this.boitesGeolocalisees = coordonnees.filter((coord) =>
+        boites.some((boite) => boite.id === coord.boiteId),
+      ).length;
 
       if (this.paginator) {
         this.dataSource.paginator = this.paginator;

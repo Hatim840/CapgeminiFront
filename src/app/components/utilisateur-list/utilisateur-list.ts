@@ -21,6 +21,7 @@ import { UtilisateurService } from '../../services/utilisateur.service';
     MatIconModule,
   ],
   templateUrl: './utilisateur-list.html',
+  styleUrl: './utilisateur-list.css',
 })
 export class UtilisateurList implements OnInit {
   private utilisateurService = inject(UtilisateurService);
@@ -28,6 +29,11 @@ export class UtilisateurList implements OnInit {
   displayedColumns: string[] = ['nom', 'prenom', 'mail', 'username', 'actions'];
 
   dataSource = new MatTableDataSource<any>([]);
+
+  // Statistiques
+  totalUtilisateurs = 0;
+  comptesConfigures = 0;
+  emailsRenseignes = 0;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
@@ -38,6 +44,16 @@ export class UtilisateurList implements OnInit {
   private chargerUtilisateurs(): void {
     this.utilisateurService.getAll().subscribe((utilisateurs) => {
       this.dataSource.data = utilisateurs;
+
+      this.totalUtilisateurs = utilisateurs.length;
+
+      this.comptesConfigures = utilisateurs.filter(
+        (utilisateur) => !!utilisateur.username?.trim(),
+      ).length;
+
+      this.emailsRenseignes = utilisateurs.filter(
+        (utilisateur) => !!utilisateur.mail?.trim(),
+      ).length;
 
       if (this.paginator) {
         this.dataSource.paginator = this.paginator;

@@ -1,1 +1,43 @@
-/* You can add global styles to this file, and also import other style files */
+
+/* Identité visuelle globale */
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #f4f7fb;
+  color: #26364a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Apparence générale des boutons */
+
+button {
+  font-family: inherit;
+}
+
+/* Liens */
+
+a {
+  text-decoration: none;
+}
+
+/* Contenu principal */
+
+.contenu {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 36px 40px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .contenu {
+    padding: 22px 16px;
+  }
+}
+

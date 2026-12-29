@@ -1,0 +1,160 @@
+
+.form-page {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 10px 0 30px;
+}
+
+/* En-tête */
+
+.form-entete {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.form-entete-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  background: #eaf1ff;
+  color: #3478f6;
+  border-radius: 15px;
+}
+
+.form-entete-icone mat-icon {
+  font-size: 30px;
+  width: 30px;
+  height: 30px;
+}
+
+.form-entete h2 {
+  color: #243b55;
+  font-size: 27px;
+  font-weight: 700;
+  margin: 0 0 7px;
+}
+
+.form-entete p {
+  color: #718096;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Carte */
+
+.form-carte {
+  background: white;
+  border: 1px solid #e8edf3;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 4px 18px rgba(30, 50, 80, 0.06);
+}
+
+/* Sections */
+
+.form-section {
+  padding: 8px 0 25px;
+}
+
+.section-titre {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 25px;
+}
+
+.section-titre > mat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  box-sizing: border-box;
+  background: #eaf1ff;
+  color: #3478f6;
+  border-radius: 11px;
+}
+
+.section-titre h3 {
+  color: #243b55;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 5px;
+}
+
+.section-titre p {
+  color: #8793a3;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Champs */
+
+.champs-ligne {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.champ-complet {
+  width: 100%;
+}
+
+mat-divider {
+  margin: 8px 0 20px;
+}
+
+/* Boutons */
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 25px;
+  margin-top: 5px;
+}
+
+.form-actions button {
+  min-height: 43px;
+  border-radius: 9px;
+  padding: 0 18px;
+}
+
+.form-actions button mat-icon {
+  margin-right: 5px;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+  .form-carte {
+    padding: 20px 16px;
+  }
+
+  .champs-ligne {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .form-entete h2 {
+    font-size: 22px;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+}

@@ -5,6 +5,8 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatDividerModule } from '@angular/material/divider';
 
 import { BoiteService } from '../../services/boite.service';
 import { CoordonneesService } from '../../services/coordonnees.service';
@@ -19,8 +21,11 @@ import { CoordonneesService } from '../../services/coordonnees.service';
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
+    MatIconModule,
+    MatDividerModule,
   ],
   templateUrl: './boite-form.html',
+  styleUrl: './boite-form.css',
 })
 export class BoiteForm implements OnInit {
   private fb = inject(FormBuilder);
