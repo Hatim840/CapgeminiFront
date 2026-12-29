@@ -42,7 +42,6 @@ export class BoiteForm implements OnInit {
 
   ngOnInit(): void {
     const idParam = this.route.snapshot.paramMap.get('id');
-
     if (!idParam) {
       return;
     }
@@ -63,9 +62,7 @@ export class BoiteForm implements OnInit {
     this.coordService.getByBoiteId(id).subscribe((coordonnees) => {
       if (coordonnees.length > 0) {
         const coord = coordonnees[0];
-
         this.coordId = coord.id;
-
         this.form.patchValue({
           latitude: String(coord.latitude),
           longitude: String(coord.longitude),

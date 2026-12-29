@@ -1,0 +1,23 @@
+<div style="display: flex; justify-content: center; margin-top: 60px;">
+  <mat-card style="width: 380px; padding: 24px;">
+    <h2 style="text-align: center;">Connexion</h2>
+
+    <form [formGroup]="form" (ngSubmit)="seConnecter()" style="display: flex; flex-direction: column; gap: 16px;">
+      <mat-form-field appearance="fill">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="mail" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Mot de passe</mat-label>
+        <input matInput type="password" formControlName="motDePasse" required>
+      </mat-form-field>
+
+      <p *ngIf="erreur" style="color: red; text-align: center; margin: 0;">{{ erreur }}</p>
+
+      <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+        se connecter
+      </button>
+    </form>
+  </mat-card>
+</div>
